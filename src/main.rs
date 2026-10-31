@@ -9,6 +9,9 @@ fn main() -> Result<()> {
         Command::Script { script } => {
             return actions::execute::now(&script);
         }
+        Command::List => {
+            return actions::list::now();
+        }
         Command::Edit { script } => {
             return actions::edit::now(&script);
         }

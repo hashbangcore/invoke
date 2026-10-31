@@ -5,7 +5,7 @@ use clap_complete::{self, Shell};
 #[command(
     name = "invoke",
     version,
-    about = "Run and edit bash snippets",
+    about = "Run and edit scripts",
     disable_help_flag = false,
     subcommand_required = true,
     arg_required_else_help = true
@@ -24,6 +24,8 @@ pub enum Command {
         /// Name of the script
         script: String,
     },
+    /// List scripts
+    List,
     /// Edit a script
     Edit {
         /// Name of the script

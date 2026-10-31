@@ -1,10 +1,9 @@
-use super::util::snippet_path;
+use super::util::select_script;
 use anyhow::{Result, anyhow};
 use std::path::Path;
 
 pub fn now(script: &str) -> Result<()> {
-    let path = snippet_path(&script);
-    execute(&path)
+    execute(&select_script(&script)?)
 }
 
 fn execute(path: &Path) -> Result<()> {

@@ -1,19 +1,14 @@
-use super::util::snippet_path;
+use super::util::select_script;
 use anyhow::{Result, anyhow};
 use std::path::Path;
 
-pub fn now(snippet: &str) -> Result<()> {
-    let path = snippet_path(&snippet);
-    edit_snippet(&path)
+pub fn now(script: &str) -> Result<()> {
+    edit_script(&select_script(&script)?)
 }
 
-fn edit_snippet(path: &Path) -> Result<()> {
-    let editor = std::env::var("VISUAL")
-        .or_else(|_| std::env::var("EDITOR"))
-        .or_else(|_| std::env::var("VIM"))
-        .or_else(|_| std::env::var("NEOVIM"))
-        .or_else(|_| std::env::var("VI"))
-        .or_else(|_| std::env::var("nano"))
+fn edit_script(path: &Path) -> Result<()> {
+    let editor = std::env::var("EDITOR")
+        .or_else(|_| std::env::var("VISUAL"))
         .ok()
         .map(|s| s.trim().to_string())
         .filter(|s| !s.is_empty())
