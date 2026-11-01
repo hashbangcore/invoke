@@ -1,17 +1,14 @@
 use super::util::select_script;
-use anyhow::{Result, anyhow};
+use anyhow::Result;
 use std::path::Path;
 
 pub fn now(script: &str) -> Result<()> {
     execute(&select_script(&script)?)
 }
 
-fn execute(path: &Path) -> Result<()> {
-    let content = std::fs::read_to_string(path)
-        .map_err(|e| anyhow!("failed to read script {}: {}", path.display(), e))?;
-    let mut bash = std::process::Command::new("bash");
-    bash.arg("-c").arg(&content);
-    let status = bash.status()?;
+fn execute(script: &Path) -> Result<()> {
+    let status = std::process::Command::new(script).status()?;
+
     if status.success() {
         Ok(())
     } else {

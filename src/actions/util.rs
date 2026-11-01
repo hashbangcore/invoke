@@ -1,4 +1,6 @@
 use anyhow::{Context, Result};
+use std::fs;
+use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 
 pub fn find_store() -> Result<PathBuf> {
@@ -23,5 +25,20 @@ fn create_store(store: &Path) -> Result<()> {
 }
 
 pub fn select_script(script: &str) -> Result<PathBuf> {
-    Ok(find_store()?.join(script))
+    let path = find_store()?.join(script);
+
+    make_executable(&path).with_context(|| format!("script not found: {}", path.display()))?;
+
+    Ok(path)
+}
+
+fn make_executable(path: &Path) -> Result<()> {
+    let metadata = fs::metadata(path)?;
+    let mut permissions = metadata.permissions();
+
+    permissions.set_mode(permissions.mode() | 0o100);
+
+    fs::set_permissions(path, permissions)?;
+
+    Ok(())
 }
