@@ -2,6 +2,11 @@
 name = "invoke"
 version = "0.1.0"
 edition = "2024"
+description = "Script manager for storing and running reusable scripts"
+categories = ["command-line-utilities"]
+keywords = ["scripts", "cli", "runner", "automation", "manager"]
+license = "BSD-2-Clause"
+repository = "https://github.com/hashbangcore/invoke"
 
 [dependencies]
 clap = { version = "4.6.7", features = ["derive", "env"] }
