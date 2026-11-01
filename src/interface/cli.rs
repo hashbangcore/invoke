@@ -5,10 +5,10 @@ use clap_complete::{self, Shell};
 #[command(
     name = "invoke",
     version,
-    about = "Run and edit scripts",
-    disable_help_flag = false,
+    about = env!("CARGO_PKG_DESCRIPTION"),
     subcommand_required = true,
-    arg_required_else_help = true
+    arg_required_else_help = true,
+    propagate_version = true,
 )]
 
 pub struct Cli {
@@ -18,7 +18,7 @@ pub struct Cli {
 
 #[derive(Subcommand)]
 pub enum Command {
-    /// Run script
+    /// Select script
     #[command(name = "script")]
     Script {
         /// Name of the script
