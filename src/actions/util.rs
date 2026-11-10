@@ -27,7 +27,9 @@ fn create_store(store: &Path) -> Result<()> {
 pub fn select_script(script: &str) -> Result<PathBuf> {
     let path = find_store()?.join(script);
 
-    make_executable(&path).with_context(|| format!("script not found: {}", path.display()))?;
+    if path.exists() {
+        make_executable(&path)?;
+    }
 
     Ok(path)
 }

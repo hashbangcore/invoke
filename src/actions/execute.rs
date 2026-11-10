@@ -1,5 +1,5 @@
 use super::util::select_script;
-use anyhow::Result;
+use anyhow::{Context, Result};
 use std::path::Path;
 
 pub fn now(script: &str) -> Result<()> {
@@ -7,7 +7,9 @@ pub fn now(script: &str) -> Result<()> {
 }
 
 fn execute(script: &Path) -> Result<()> {
-    let status = std::process::Command::new(script).status()?;
+    let status = std::process::Command::new(script)
+        .status()
+        .with_context(|| format!("script not found: {}", script.display()))?;
 
     if status.success() {
         Ok(())
