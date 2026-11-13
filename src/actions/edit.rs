@@ -7,6 +7,10 @@ pub fn now(script: &str) -> Result<()> {
 }
 
 fn edit_script(path: &Path) -> Result<()> {
+    if let Some(parent) = path.parent().filter(|p| !p.as_os_str().is_empty()) {
+        std::fs::create_dir_all(parent)?;
+    }
+
     let editor = std::env::var("EDITOR")
         .or_else(|_| std::env::var("VISUAL"))
         .ok()
