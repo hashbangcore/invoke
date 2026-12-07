@@ -25,6 +25,10 @@ pub enum Command {
         /// Name of the script
         #[arg(add = ArgValueCompleter::new(completion::store()))]
         script: String,
+
+        /// Arguments passed to the script
+        #[arg(num_args = 0.., trailing_var_arg = true)]
+        args: Vec<String>,
     },
     /// List scripts
     List,

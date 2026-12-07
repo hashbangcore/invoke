@@ -9,8 +9,8 @@ fn main() -> Result<()> {
 
     let cli = Cli::parse();
     match cli.command {
-        Command::Script { script } => {
-            return actions::execute::now(&script);
+        Command::Script { script, args } => {
+            return actions::execute::now(&script, &args);
         }
         Command::List => {
             return actions::list::now();

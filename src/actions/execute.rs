@@ -2,12 +2,13 @@ use super::util::select_script;
 use anyhow::{Context, Result};
 use std::path::Path;
 
-pub fn now(script: &str) -> Result<()> {
-    execute(&select_script(&script)?)
+pub fn now(script: &str, args: &Vec<String>) -> Result<()> {
+    execute(&select_script(&script)?, &args)
 }
 
-fn execute(script: &Path) -> Result<()> {
+fn execute(script: &Path, args: &Vec<String>) -> Result<()> {
     let status = std::process::Command::new(script)
+        .args(args)
         .status()
         .with_context(|| format!("script not found: {}", script.display()))?;
 
