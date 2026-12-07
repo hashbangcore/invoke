@@ -38,6 +38,12 @@ pub enum Command {
         #[arg(add = ArgValueCompleter::new(completion::store()))]
         script: String,
     },
+    /// Remove scripts
+    Remove {
+        /// Name of the script
+        #[arg(add = ArgValueCompleter::new(completion::store()))]
+        script: String,
+    },
     /// Generate shell completion
     Completion { shell: Shell },
 }

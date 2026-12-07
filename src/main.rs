@@ -18,6 +18,9 @@ fn main() -> Result<()> {
         Command::Edit { script } => {
             return actions::edit::now(&script);
         }
+        Command::Remove { script } => {
+            return actions::remove::now(&script);
+        }
         Command::Completion { shell } => {
             return ExtraCompletion(shell);
         }
