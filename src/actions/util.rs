@@ -3,18 +3,21 @@ use std::fs;
 use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 
-pub fn find_store() -> Result<PathBuf> {
-    let store = if let Some(path) = std::env::var_os("INVOKE_STORE") {
-        PathBuf::from(path)
+pub fn store_path() -> Result<PathBuf> {
+    if let Some(path) = std::env::var_os("INVOKE_STORE") {
+        Ok(PathBuf::from(path))
     } else if let Some(xdg) = std::env::var_os("XDG_CONFIG_HOME") {
-        PathBuf::from(xdg).join("invoke")
+        Ok(PathBuf::from(xdg).join("invoke"))
     } else {
-        dirs::home_dir()
+        Ok(dirs::home_dir()
             .context("failed to locate the user's home directory")?
             .join(".config")
-            .join("invoke")
-    };
+            .join("invoke"))
+    }
+}
 
+pub fn find_store() -> Result<PathBuf> {
+    let store = store_path()?;
     create_store(&store)?;
     Ok(store)
 }

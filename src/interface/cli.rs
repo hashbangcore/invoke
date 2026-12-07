@@ -1,5 +1,7 @@
+use super::completion;
 use clap::{Parser, Subcommand};
-use clap_complete::{self, Shell};
+use clap_complete::Shell;
+use clap_complete::engine::ArgValueCompleter;
 
 #[derive(Parser)]
 #[command(
@@ -10,7 +12,6 @@ use clap_complete::{self, Shell};
     arg_required_else_help = true,
     propagate_version = true,
 )]
-
 pub struct Cli {
     #[command(subcommand)]
     pub command: Command,
@@ -18,17 +19,19 @@ pub struct Cli {
 
 #[derive(Subcommand)]
 pub enum Command {
-    /// Select script
+    /// Select scripts
     #[command(name = "script")]
     Script {
         /// Name of the script
+        #[arg(add = ArgValueCompleter::new(completion::store()))]
         script: String,
     },
     /// List scripts
     List,
-    /// Edit a script
+    /// Edit scripts
     Edit {
         /// Name of the script
+        #[arg(add = ArgValueCompleter::new(completion::store()))]
         script: String,
     },
     /// Generate shell completion

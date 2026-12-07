@@ -1,9 +1,12 @@
 use anyhow::Result;
 use clap::{CommandFactory, Parser};
+use clap_complete::CompleteEnv;
 use invoke::actions;
-use invoke::interface::{Cli, Command};
+use invoke::interface::{Cli, Command, ExtraCompletion};
 
 fn main() -> Result<()> {
+    CompleteEnv::with_factory(Cli::command).complete();
+
     let cli = Cli::parse();
     match cli.command {
         Command::Script { script } => {
@@ -16,11 +19,7 @@ fn main() -> Result<()> {
             return actions::edit::now(&script);
         }
         Command::Completion { shell } => {
-            let mut cmd = Cli::command();
-            let bin_name = cmd.get_name().to_string();
-            let mut buf = std::io::stdout();
-            clap_complete::generate(shell, &mut cmd, bin_name, &mut buf);
-            Ok(())
+            return ExtraCompletion(shell);
         }
     }
 }
