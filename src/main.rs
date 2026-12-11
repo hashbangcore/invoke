@@ -18,6 +18,12 @@ fn main() -> Result<()> {
         Command::Edit { script } => {
             return actions::edit::now(&script);
         }
+        Command::Move {
+            source,
+            destination,
+        } => {
+            return actions::rename::now(&source, &destination);
+        }
         Command::Remove { script } => {
             return actions::remove::now(&script);
         }

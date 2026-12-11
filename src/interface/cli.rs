@@ -38,6 +38,14 @@ pub enum Command {
         #[arg(add = ArgValueCompleter::new(completion::store()))]
         script: String,
     },
+    /// Move a script to another location
+    Move {
+        /// Name or path of the script to move
+        #[arg(add = ArgValueCompleter::new(completion::store()))]
+        source: String,
+        /// Path where the script will be moved
+        destination: String,
+    },
     /// Remove scripts
     Remove {
         /// Name of the script
