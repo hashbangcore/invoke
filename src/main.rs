@@ -1,8 +1,8 @@
 use anyhow::Result;
 use clap::{CommandFactory, Parser};
 use clap_complete::CompleteEnv;
-use invoke::actions;
-use invoke::interface::{Cli, Command, ExtraCompletion};
+use invoke_cli::actions;
+use invoke_cli::interface::{Cli, Command, ExtraCompletion};
 
 fn main() -> Result<()> {
     CompleteEnv::with_factory(Cli::command).complete();
