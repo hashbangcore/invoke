@@ -1,6 +1,6 @@
 [package]
 name = "invoke-cli"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 description = "Script manager for storing and running reusable scripts"
 categories = ["command-line-utilities"]
