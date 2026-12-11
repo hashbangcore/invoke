@@ -31,6 +31,9 @@ invoke script <script-name> [args...]
 # Remove a script
 invoke remove <script-name> 
 
+# Move a script
+invoke move <script-path> <new-script-path>
+
 # Generate shell completion
 invoke completion <shell>
 ```
