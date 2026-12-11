@@ -19,10 +19,10 @@ pub struct Cli {
 
 #[derive(Subcommand)]
 pub enum Command {
-    /// Select scripts
+    /// Select and execute scripts
     #[command(name = "script")]
     Script {
-        /// Name of the script
+        /// Name of the script to execute
         #[arg(add = ArgValueCompleter::new(completion::store()))]
         script: String,
 
@@ -30,11 +30,11 @@ pub enum Command {
         #[arg(num_args = 0.., trailing_var_arg = true)]
         args: Vec<String>,
     },
-    /// List scripts
+    /// List available scripts
     List,
-    /// Edit scripts
+    /// Edit existing scripts
     Edit {
-        /// Name of the script
+        /// Name of the script to edit
         #[arg(add = ArgValueCompleter::new(completion::store()))]
         script: String,
     },
@@ -48,7 +48,7 @@ pub enum Command {
     },
     /// Remove scripts
     Remove {
-        /// Name of the script
+        /// Name of the script to remove
         #[arg(add = ArgValueCompleter::new(completion::store()))]
         script: String,
     },
