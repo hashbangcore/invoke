@@ -32,6 +32,13 @@ pub enum Command {
     },
     /// List available scripts
     List,
+    /// Show script
+    Show {
+        /// Name of the script to show
+        #[arg(add = ArgValueCompleter::new(completion::store()))]
+        script: String,
+    },
+
     /// Edit existing scripts
     Edit {
         /// Name of the script to edit

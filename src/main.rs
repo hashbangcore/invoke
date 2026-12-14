@@ -15,6 +15,9 @@ fn main() -> Result<()> {
         Command::List => {
             return actions::list::now();
         }
+        Command::Show { script } => {
+            return actions::show::now(&script);
+        }
         Command::Edit { script } => {
             return actions::edit::now(&script);
         }
