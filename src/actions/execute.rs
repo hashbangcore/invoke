@@ -1,6 +1,8 @@
-use super::util::select_script;
-use anyhow::{Context, Result};
 use std::path::Path;
+
+use anyhow::{Context, Result};
+
+use super::util::select_script;
 
 pub fn now(script: &str, args: &Vec<String>) -> Result<()> {
     execute(&select_script(&script)?, &args)

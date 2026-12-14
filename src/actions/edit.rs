@@ -1,6 +1,8 @@
-use super::util::select_script;
-use anyhow::{Result, anyhow};
 use std::path::Path;
+
+use anyhow::{Result, anyhow};
+
+use super::util::select_script;
 
 pub fn now(script: &str) -> Result<()> {
     edit_script(&select_script(&script)?)

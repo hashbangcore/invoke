@@ -1,10 +1,11 @@
-use super::Cli;
-use crate::actions::util::store_path;
 use anyhow::{Context, Result};
 use clap::CommandFactory;
 use clap_complete::Shell;
 use clap_complete::engine::PathCompleter;
 use clap_complete::env::Shells;
+
+use super::Cli;
+use crate::actions::util::store_path;
 
 pub fn store() -> PathCompleter {
     match store_path() {

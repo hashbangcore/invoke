@@ -1,6 +1,7 @@
 use anyhow::Result;
 use clap::{CommandFactory, Parser};
 use clap_complete::CompleteEnv;
+
 use invoke_cli::actions;
 use invoke_cli::interface::{Cli, Command, ExtraCompletion};
 

@@ -1,7 +1,8 @@
-use super::completion;
 use clap::{Parser, Subcommand};
 use clap_complete::Shell;
 use clap_complete::engine::ArgValueCompleter;
+
+use super::completion;
 
 #[derive(Parser)]
 #[command(
