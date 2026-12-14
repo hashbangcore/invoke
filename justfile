@@ -5,7 +5,7 @@ default: watch
 publish:
     just  release-info
     just  release-build
-    cargo publish
+    cargo publish --allow-dirty
 
 release-info:
     just dist::info
