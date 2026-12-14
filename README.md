@@ -22,6 +22,9 @@ cargo install invoke
 # List available scripts
 invoke list
 
+# Display script contents
+invoke show <script-name>
+
 # Edit a script (uses $EDITOR or $VISUAL)
 invoke edit <script-name>
 
